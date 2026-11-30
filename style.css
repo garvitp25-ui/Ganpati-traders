@@ -35,6 +35,31 @@ body {
     background: transparent;
 }
 
+/* ── Call Now button (works on hero AND scrolled states) ── */
+.call-now {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 6px;
+    border: 1.5px solid #0b2341;
+    background: transparent;
+    color: #0b2341;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;          /* stops "Call Now" wrapping */
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.call-now svg { flex-shrink: 0; }
+.call-now:hover {
+    background: #0b2341;
+    color: #fff;
+    border-color: #0b2341;
+}
+
+/* Keep the existing scrolled override (it already exists — just make sure it stays) */
 #navbar.scrolled .call-now {
     border: 1px solid rgb(11 35 65);
     color: rgb(11 35 65);
@@ -393,9 +418,12 @@ body {
     transform: translateY(-1px);
 }
 
-/* ── Mobile nav ── */
+/* ── Mobile menu needs a solid background (navbar is transparent on hero) ── */
 #mobile-menu {
     display: none;
+    background: #0b2341;
+    color: #fff;
+    box-shadow: 0 12px 24px rgba(11, 35, 65, 0.18);
 }
 #mobile-menu.open {
     display: flex;

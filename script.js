@@ -57,16 +57,10 @@ const iconOpen = document.getElementById('icon-open');
 const iconClose = document.getElementById('icon-close');
 
 menuToggle.addEventListener('click', () => {
-    const isOpen = mobileMenu.classList.contains('open');
-    if (isOpen) {
-        mobileMenu.classList.remove('open');
-        iconOpen.classList.remove('hidden');
-        iconClose.classList.add('hidden');
-    } else {
-        mobileMenu.classList.add('open');
-        iconOpen.classList.add('hidden');
-        iconClose.classList.remove('hidden');
-    }
+    const isOpen = mobileMenu.classList.toggle('open');
+    iconOpen.classList.toggle('hidden', isOpen);
+    iconClose.classList.toggle('hidden', !isOpen);
+    menuToggle.setAttribute('aria-expanded', isOpen);
 });
 
 // Close mobile menu on link click
